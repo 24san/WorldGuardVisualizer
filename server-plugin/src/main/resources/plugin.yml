@@ -19,3 +19,4 @@ permissions:
   wgviz.reload:
     description: Allows reloading WG Region Visualizer Bridge config.
     default: op
+folia-supported: true
