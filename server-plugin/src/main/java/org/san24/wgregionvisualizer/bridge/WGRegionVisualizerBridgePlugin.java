@@ -35,8 +35,8 @@ public final class WGRegionVisualizerBridgePlugin extends JavaPlugin implements 
     private static final String GLOBAL_REGION_ID = "__global__";
 
     private final Gson gson = new Gson();
-    private int maxRegionsAll;
-    private int maxPayloadBytes;
+    private volatile int maxRegionsAll;
+    private volatile int maxPayloadBytes;
     private boolean worldGuardAvailable;
 
     @Override
@@ -183,7 +183,7 @@ public final class WGRegionVisualizerBridgePlugin extends JavaPlugin implements 
         return true;
     }
 
-    private boolean handleReload(CommandSender sender) {
+    private synchronized boolean handleReload(CommandSender sender) {
         if (!sender.hasPermission("wgviz.reload")) {
             sender.sendMessage("権限がありません。");
             return true;
